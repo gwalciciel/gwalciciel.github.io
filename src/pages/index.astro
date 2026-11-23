@@ -11,7 +11,7 @@ import "./styles/global.css";
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
-    <title>Takyon</title>
+    <title>Takyon303</title>
 
     <!-- for fonts -->
     <link
@@ -100,6 +100,29 @@ import "./styles/global.css";
       background-color: white;
       color: #11111b;
     }
+
+    .hoard-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 2px 8px;
+      font-size: clamp(2rem, 7.5vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1;
+      color: #a855f7;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hoard-link:hover {
+      background-color: white;
+      color: #11111b;
+    }
+
+    .signal {
+      margin: 1rem 0 0;
+      user-select: text;
+      -webkit-user-select: text;
+    }
   </style>
 
   <body class="min-h-screen bg-[#11111b] text-white">
@@ -186,6 +209,10 @@ import "./styles/global.css";
         </TextReveal>
 
         <TextReveal delay={100} duration={1000}>
+          <a class="hoard-link chuj-font" href="/linkhoard">linkhoard</a>
+        </TextReveal>
+
+        <TextReveal delay={100} duration={1000}>
           <h2 class="section-title chuj-font">
             contact
           </h2>
@@ -198,6 +225,10 @@ import "./styles/global.css";
             <a class="hover-box" href="https://github.com/takyon303">github</a>
             <a class="hover-box" href="https://www.last.fm/user/takyon303">last.fm</a>
           </div>
+        </TextReveal>
+
+        <TextReveal delay={300} duration={1000}>
+          <p class="signal">signal — @takyon.303</p>
         </TextReveal>
 
         <footer class="credit">

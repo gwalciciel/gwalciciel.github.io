@@ -1,0 +1,326 @@
+---
+import ASCIIText from "@/components/ASCIIText";
+import TextReveal from "@/components/TextReveal.astro";
+import "./styles/global.css";
+
+type HoardLink = {
+  name: string;
+  href: string;
+  note?: string;
+};
+
+type HoardSection = {
+  title: string;
+  intro?: string;
+  links?: HoardLink[];
+};
+
+const sections: HoardSection[] = [
+  {
+    title: "my socials",
+    intro: "shown on the ",
+  },
+  {
+    title: "learning resources",
+    links: [
+      {
+        name: "ai on your phone is an absolute privacy disaster",
+        href: "https://inv.nadeko.net/watch?v=XwKryJB6IPg",
+      },
+      {
+        name: "that's gender dysphoria fyi",
+        href: "https://genderdysphoria.fyi/",
+        note: "a small wiki that explains signs of experiencing gender dysphoria and how to deal with them",
+      },
+      {
+        name: "the new oil",
+        href: "https://thenewoil.org/",
+        note: "resources to learn about how we get surveilled & spied on daily & how to control them",
+      },
+      {
+        name: "tos;dr",
+        href: "https://tosdr.org/en",
+        note: '"terms of service; didn\'t read" — a search engine for services and corporations and their most dangerous entries in their tos-es',
+      },
+    ],
+  },
+  {
+    title: "android resources",
+    links: [
+      {
+        name: "keep android open",
+        href: "https://keepandroidopen.org/",
+      },
+      {
+        name: "axp.os",
+        href: "https://github.com/AXP-OS/",
+        note: "privacy focused custom rom for affordable devices (note: low amount of supported devices)",
+      },
+    ],
+  },
+  {
+    title: "youtube dumpster diving",
+    links: [
+      {
+        name: "youtube's recycle bin map 2.0",
+        href: "https://pbs.twimg.com/media/GTwILYbXAAADWaQ?format=jpg&name=large",
+      },
+      {
+        name: "bingo",
+        href: "https://bingobaker.com/#689379145650d775",
+      },
+      {
+        name: "random calendar date generator from 2015-2025",
+        href: "https://www.random.org/calendar-dates/?num=1&start_day=1&start_month=1&start_year=2015&end_day=31&end_month=12&end_year=2025&mondays=on&tuesdays=on&wednesdays=on&thursdays=on&fridays=on&saturdays=on&sundays=on&display=2&format=html&rnd=new",
+      },
+    ],
+  },
+  {
+    title: "music stuff",
+    links: [
+      {
+        name: "musical artifacts",
+        href: "https://musical-artifacts.com/",
+        note: "free soundfonts and whatnot",
+      },
+    ],
+  },
+  {
+    title: "art",
+    links: [
+      {
+        name: "pawchive",
+        href: "https://pawchive.pw/",
+        note: "free patreon leaks, currently ahead of kemono",
+      },
+    ],
+  },
+  {
+    title: "gaming",
+    links: [
+      {
+        name: "gamebounty",
+        href: "https://gamebounty.world/",
+        note: "free steam games, no bullshit and some of them come with a steam overlay replacement to keep track of your achievements offline & play multiplayer on LAN",
+      },
+    ],
+  },
+  {
+    title: "other free shit",
+    links: [
+      {
+        name: "fmhy",
+        href: "https://fmhy.net/",
+      },
+    ],
+  },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <title>linkhoard — takyon303</title>
+    <meta name="description" content="some cool shit i approve of" />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans:wght@100..900&display=swap"
+    />
+  </head>
+
+  <style is:global>
+    html,
+    body {
+      background: #11111b;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      --hero-height: clamp(9rem, 34vw, 16rem);
+    }
+
+    .hoard {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 48rem;
+      margin-inline: auto;
+      padding: var(--hero-height) 1.25rem clamp(3rem, 12.5vw, 6.5rem);
+      font-family: "Noto Sans", sans-serif;
+      font-size: clamp(0.8125rem, 2.9vw, 1rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: white;
+    }
+
+    .chuj-font {
+      font-family: "Instrument Serif", serif !important;
+      font-style: normal !important;
+    }
+
+    .hoard-sub {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-weight: 800;
+      opacity: 0.6;
+    }
+
+    .back {
+      display: block;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .section-title {
+      margin: clamp(2.5rem, 8vw, 4rem) 0 0;
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1;
+      color: #a855f7;
+    }
+
+    .section-intro {
+      margin: 0.35rem 0 0;
+      font-size: 0.85em;
+      opacity: 0.55;
+    }
+
+    .links {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+    }
+
+    .links li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .links li:last-child {
+      border-bottom: 0;
+    }
+
+    .links .note {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.85em;
+      font-weight: 400;
+      line-height: 1.5;
+      opacity: 0.6;
+    }
+
+    a.hover-box {
+      color: white;
+      display: inline-block;
+      padding: 2px 2px;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a.hover-box:hover {
+      background-color: white;
+      color: #11111b;
+    }
+
+    a.hover-box::after {
+      content: " ↗";
+      font-size: 0.75em;
+      opacity: 0.5;
+    }
+
+    .credit {
+      margin-top: clamp(4rem, 12.5vw, 6.5rem);
+      text-align: center;
+      font-weight: 500;
+    }
+  </style>
+
+  <body class="min-h-screen bg-[#11111b] text-white">
+    <div class="page relative min-h-svh w-full">
+      <ASCIIText
+        client:load
+        text="linkhoard"
+        textAreaHeight="var(--hero-height)"
+        textAreaAnchorId="hoard"
+        asciiFontSize={8}
+        colors={["#a855f7", "#c084fc", "#ffffff"]}
+        textScale={1.1}
+        blocks={0.9}
+        waves={1}
+        waveSpeed={1}
+        chroma={3}
+        tilt={1}
+        hueShift={1}
+        scramble={0.6}
+        clickRipple={false}
+        idle={true}
+        interactive={true}
+        charset={" .'`^\",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"}
+      />
+
+      <main id="hoard" class="hoard">
+        <h1 class="sr-only">linkhoard</h1>
+
+        <TextReveal delay={220} duration={1000}>
+          <p class="hoard-sub">some cool shit i approve of</p>
+        </TextReveal>
+
+        <TextReveal delay={320} duration={1000}>
+          <p class="back">
+            <a class="hover-box" href="/">back</a>
+          </p>
+        </TextReveal>
+
+      {
+        sections.map((section) => (
+          <section>
+            <TextReveal delay={100} duration={1000}>
+              <h2 class="section-title chuj-font">{section.title}</h2>
+            </TextReveal>
+
+            {section.intro && (
+              <p class="section-intro">
+                {section.intro}<a class="hover-box" href="/">homepage</a>
+              </p>
+            )}
+
+            {section.links && (
+              <TextReveal delay={160} duration={1000}>
+                <ul class="links">
+                  {section.links.map((link) => (
+                    <li>
+                      <a
+                        class="hover-box"
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.name}
+                      </a>
+                      {link.note && <span class="note">{link.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </TextReveal>
+            )}
+          </section>
+        ))
+      }
+
+        <footer class="credit">
+          <a
+            class="hover-box"
+            href="https://www.github.com/cfels"
+            style="opacity: 0.5; color: #acddff !important;"
+          >
+            made by moxiu
+          </a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
