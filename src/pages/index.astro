@@ -1,6 +1,4 @@
 ---
-import ASCIIText from "@/components/ASCIIText";
-import GhostFibers from "@/components/GhostFibers";
 import Disclaimer from "@/components/Disclaimer.astro";
 import TextReveal from "@/components/TextReveal.astro";
 import "./styles/global.css";
@@ -13,235 +11,401 @@ import "./styles/global.css";
     <meta name="viewport" content="width=device-width" />
     <title>Takyon303</title>
 
-    <!-- for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
     />
   </head>
 
   <style is:global>
     html, body {
-      background: #11111b;
+      background: #fff7fb;
+      color: #4a3b5f;
       user-select: none;
       -webkit-user-select: none;
+      font-family: "Quicksand", sans-serif;
     }
 
     body {
       --hero-height: clamp(9rem, 34vw, 18rem);
     }
 
-    .profile {
+    .kawaii-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, #cfe6f7 0%, #f6e3ef 50%, #fff6ea 100%);
+    }
+
+    .kawaii-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 159, 200, 0.25), transparent 50%),
+        radial-gradient(circle at 80% 60%, rgba(191, 165, 255, 0.22), transparent 55%);
+    }
+
+    .page {
       position: relative;
       z-index: 10;
       width: 100%;
       max-width: 48rem;
       margin-inline: auto;
-      padding: var(--hero-height) 1rem clamp(3rem, 12.5vw, 6.5rem);
+      padding: clamp(2rem, 8vw, 4rem) 1.25rem clamp(3rem, 12.5vw, 6.5rem);
       text-align: center;
-      font-family: "Noto Sans", sans-serif;
-      font-size: clamp(0.75rem, 3.2vw, 1rem);
-      font-weight: 800;
-      line-height: 1.5;
     }
 
-    .profile .section-title {
+    .kawaii-nav {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 auto 1.5rem;
+      max-width: 48rem;
+      padding: 0.5rem 0.75rem 0.5rem 1rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 0 0 rgba(191, 165, 255, 0.28);
+      font-weight: 600;
+    }
+
+    .kawaii-nav .brand {
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      color: #c2447e;
+      text-decoration: none;
+    }
+
+    .kawaii-nav .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .kawaii-nav a {
+      color: #6b5b84;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .kawaii-nav a:hover {
+      color: #c2447e;
+    }
+
+    .display-font {
+      font-family: "Fredoka", sans-serif;
+    }
+
+    .section-title {
       margin-top: 0.5rem;
       font-size: clamp(2.25rem, 8.13vw, 3.75rem);
-      font-weight: 400;
+      font-weight: 700;
       line-height: 1;
+      color: #4a3b5f;
     }
 
-    .profile .first-title {
+    .first-title {
       margin-top: 0;
     }
 
-    .contact-links, .credit {
+    .kawaii-panel {
+      background: linear-gradient(180deg, #fff0f8 0%, #f7f3ff 100%);
+      border-top: 2px dashed rgba(191, 165, 255, 0.35);
+      border-bottom: 2px dashed rgba(191, 165, 255, 0.35);
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.25rem;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .kawaii-panel p {
+      margin: 0.5rem 0 0;
+      line-height: 1.6;
+    }
+
+    .contact-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
+      gap: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
     }
 
-    .credit {
-      margin-top: clamp(4rem, 12.5vw, 6.5rem);
-      font-weight: 500;
+    .kawaii-panel.zooming {
+      animation: card-zoom 0.5s ease;
     }
 
-    .ghost-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+    @keyframes card-zoom {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
-    @media (max-width: 40rem) {
-      .page {
-        display: grid;
-        align-items: center;
-      }
-    }
-
-    .chuj-font {
-      font-family: "Instrument Serif", serif !important;
-      font-style: normal !important;
-    }
-
-    a.hover-box {
-      color: white;
+    .hover-box {
+      color: #4a3b5f;
       display: inline-block;
-      padding: 2px 2px;
+      padding: 2px 6px;
+      border-radius: 9999px;
       text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    a.hover-box:hover {
-      background-color: white;
-      color: #11111b;
+    .hover-box:hover {
+      background-color: #ff9fc8;
+      color: #fff;
+    }
+
+    .hover-box::after {
+      content: " ↗";
+      font-size: 0.75em;
+      opacity: 0.6;
     }
 
     .hoard-link {
       display: inline-block;
       margin-top: 0.5rem;
-      padding: 2px 8px;
+      padding: 4px 12px;
       font-size: clamp(2rem, 7.5vw, 3.25rem);
-      font-weight: 400;
+      font-weight: 700;
       line-height: 1;
-      color: #a855f7;
+      color: #c2447e;
       text-decoration: none;
+      border-radius: 9999px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .hoard-link:hover {
-      background-color: white;
-      color: #11111b;
+      background-color: #ff9fc8;
+      color: #fff;
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 15vw, 8rem);
+      font-weight: 700;
+      line-height: 1;
+      margin: 0 0 1.5rem;
+      background: linear-gradient(135deg, #ff9fc8 0%, #bfa5ff 50%, #a9dfff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 12px rgba(191, 165, 255, 0.35));
+      animation: hero-float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes hero-float {
+      from { transform: translateY(0) rotate(-1deg); }
+      to { transform: translateY(-6px) rotate(1deg); }
     }
 
     .signal {
       margin: 1rem 0 0;
       user-select: text;
       -webkit-user-select: text;
+      color: #6b5b84;
+    }
+
+    .credit {
+      margin-top: clamp(3rem, 10vw, 5rem);
+      text-align: center;
+      font-weight: 500;
+      color: #6b5b84;
+    }
+
+    .credit a {
+      color: #6b5b84;
+      text-decoration: none;
+    }
+
+    .credit a:hover {
+      color: #c2447e;
+    }
+
+    .disclaimer {
+      background: #ffd6e8 !important;
+      color: #4a3b5f !important;
+    }
+
+    .disclaimer a.hover-box::after {
+      content: "";
+    }
+
+    @media (max-width: 40rem) {
+      .kawaii-nav {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .kawaii-nav .nav-links {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .text-reveal {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 
-  <body class="min-h-screen bg-[#11111b] text-white">
+  <body class="min-h-screen">
     <Disclaimer />
 
-    <div class="page relative min-h-svh w-full">
-      <div class="ghost-bg" aria-hidden="true">
-        <GhostFibers client:load glowColor="#a855f7" />
+    <div class="kawaii-bg" aria-hidden="true"></div>
+
+    <nav class="kawaii-nav">
+      <a class="brand" href="/">takyon303</a>
+      <div class="nav-links">
+        <a href="#who">who am i</a>
+        <a href="/linkhoard">linkhoard</a>
+        <a href="#contact">contact</a>
       </div>
+    </nav>
 
-      <ASCIIText
-        client:load
-        text="Haii~"
-        textAreaHeight="var(--hero-height)"
-        textAreaAnchorId="profile"
-        asciiFontSize={8}
-        colors={["#a855f7", "#ffffff", "#ffd866"]}
-        textScale={1.1}
-        blocks={0.9}
-        waves={1}
-        waveSpeed={1}
-        chroma={3}
-        tilt={1}
-        hueShift={2}
-        scramble={0.6}
-        clickRipple={false}
-        idle={true}
-        interactive={true}
-        charset={" .'`^\",:;Il!i~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"}
-      />
+    <div class="page relative min-h-svh w-full">
+      <TextReveal delay={100} duration={1000}>
+        <div class="hero-title display-font">Haii~</div>
+      </TextReveal>
 
-      <main id="profile" class="profile">
-        <TextReveal delay={100} duration={1000}>
-          <h1 class="section-title first-title chuj-font">
-            who am i?
-          </h1>
-        </TextReveal>
+      <main id="profile">
+        <div class="kawaii-panel">
+          <TextReveal delay={100} duration={1000}>
+            <h1 class="section-title first-title display-font" id="who">
+              who am i?
+            </h1>
+          </TextReveal>
 
-        <TextReveal delay={250} duration={1100}>
-          <p>
-            takyon303 / eden takyon — 20, logistics student
-          </p>
-        </TextReveal>
+          <TextReveal delay={250} duration={1100}>
+            <p>
+              takyon303 / eden takyon — 20, logistics student
+            </p>
+          </TextReveal>
+        </div>
 
-        <TextReveal delay={100} duration={1000}>
-          <h2 class="section-title chuj-font">
-            interests
-          </h2>
-        </TextReveal>
+        <div class="kawaii-panel">
+          <TextReveal delay={100} duration={1000}>
+            <h2 class="section-title display-font">
+              interests
+            </h2>
+          </TextReveal>
 
-        <TextReveal delay={200} duration={1000}>
-          <p>
-            music — production & listening<br>
-            tech — linux, android, hardware<br>
-            coding — getting into it
-          </p>
-        </TextReveal>
+          <TextReveal delay={200} duration={1000}>
+            <p>
+              music - production & listening<br />
+              tech - linux, android, hardware<br />
+              coding - im js getting into it
+            </p>
+          </TextReveal>
+        </div>
 
-        <TextReveal delay={100} duration={1000}>
-          <h2 class="section-title chuj-font">
-            coding
-          </h2>
-        </TextReveal>
+        <div class="kawaii-panel">
+          <TextReveal delay={100} duration={1000}>
+            <h2 class="section-title display-font">
+              coding
+            </h2>
+          </TextReveal>
 
-        <TextReveal delay={200} duration={1000}>
-          <p>
-            chatgpt and claude are walking me through it,<br>
-            as sad as it sounds<br>
-            someday i’ll be on my own, and that’s my goal with this.
-          </p>
-        </TextReveal>
+          <TextReveal delay={200} duration={1000}>
+            <p>
+              chatgpt etc are walking me through it,<br />
+              as sad as it sounds<br />
+              someday i wont need these
+            </p>
+          </TextReveal>
+        </div>
 
-        <TextReveal delay={100} duration={1000}>
-          <h2 class="section-title chuj-font">
-            work
-          </h2>
-        </TextReveal>
+        <div class="kawaii-panel">
+          <TextReveal delay={100} duration={1000}>
+            <h2 class="section-title display-font">
+              work
+            </h2>
+          </TextReveal>
 
-        <TextReveal delay={200} duration={1000}>
-          <p>
-            <a>sniper elite 4 potato graphics</a><br />
-            <a class="hover-box" href="https://github.com/takyon303/sonora">sonora</a> — my main focus right now <br />
-            <a class="hover-box" href="https://github.com/takyon303/axp.os">axp.os port for g531f</a> — on hold
-          </p>
-        </TextReveal>
+          <TextReveal delay={200} duration={1000}>
+            <p>
+              <a class="hover-box" href="#">sniper elite 4 potato graphics</a><br />
+              <a class="hover-box" href="#">sonora</a> — on hold <br />
+              <a class="hover-box" href="https://git.vacpro.fyi/takyon303/chujlauncher">chujlauncher</a> - j2me emulator for nugget-y1
+            <p>some links are currently not links bc github chujs banned me and im so lazy that im not gonna import shit until i wanna continue developing it</p>
+            </p>
+<a class="section-title display-font">also sonora needs maintainers but im lazy so #hmu 💜</a>
+          </TextReveal>
+        </div>
 
-        <TextReveal delay={100} duration={1000}>
-          <a class="hoard-link chuj-font" href="/linkhoard">linkhoard</a>
-        </TextReveal>
+        <div class="kawaii-panel">
+          <TextReveal delay={100} duration={1000}>
+            <a class="hoard-link display-font" href="/linkhoard">linkhoard</a>
+          </TextReveal>
+        </div>
 
-        <TextReveal delay={100} duration={1000}>
-          <h2 class="section-title chuj-font">
-            contact
-          </h2>
-        </TextReveal>
+        <div class="kawaii-panel" id="contact">
+          <TextReveal delay={100} duration={1000}>
+            <h2 class="section-title display-font">
+              contact
+            </h2>
+          </TextReveal>
 
-        <TextReveal delay={200} duration={1000}>
-          <div class="contact-links">
-            <a class="hover-box" href="https://discord.com/users/1558457158138462255">discord</a>
-            <a class="hover-box" href="https://t.me/takyon303">telegram</a>
-            <a class="hover-box" href="https://github.com/takyon303">github</a>
-            <a class="hover-box" href="https://www.last.fm/user/takyon303">last.fm</a>
-          </div>
-        </TextReveal>
+          <TextReveal delay={200} duration={1000}>
+            <div class="contact-links">
+              <a class="hover-box" href="https://discord.com/users/1558457158138462255">discord</a>
+              <a class="hover-box" href="https://t.me/takyon303">telegram</a>
+              <a class="hover-box" href="https://git.vacpro.fyi/takyon303">git vacpro</a>
+              <a class="hover-box" href="https://www.last.fm/user/takyon303">last.fm</a>
+            </div>
+          </TextReveal>
 
-        <TextReveal delay={300} duration={1000}>
-          <p class="signal">signal — @takyon.303</p>
-        </TextReveal>
+          <TextReveal delay={300} duration={1000}>
+            <p class="signal">signal : @takyon.303</p>
+            <p>(i was banned from shithub)</p>
+          </TextReveal>
+        </div>
 
-        <footer class="credit">
-          <a
-            class="hover-box"
-            href="https://www.github.com/cfels"
-            style="opacity: 0.5; color: #acddff !important;"
-          >
-            made by moxiu
-          </a>
-        </footer>
       </main>
     </div>
+
+    <script>
+      document.querySelectorAll('.kawaii-nav a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          const id = a.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          if (!el) return;
+          e.preventDefault();
+          const card = el.closest('.kawaii-panel') || el;
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const doZoom = () => {
+            card.classList.remove('zooming');
+            void card.offsetWidth;
+            card.classList.add('zooming');
+            window.setTimeout(() => card.classList.remove('zooming'), 600);
+          };
+          let fired = false;
+          const onEnd = () => {
+            if (fired) return;
+            fired = true;
+            window.removeEventListener('scrollend', onEnd);
+            window.clearTimeout(fallback);
+            doZoom();
+          };
+          const fallback = window.setTimeout(onEnd, 500);
+          if ('onscrollend' in window) {
+            window.addEventListener('scrollend', onEnd, { once: true });
+          }
+        });
+      });
+    </script>
   </body>
 </html>

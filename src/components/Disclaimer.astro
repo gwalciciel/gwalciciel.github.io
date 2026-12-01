@@ -43,31 +43,18 @@ const show = !!config?.enabled && !!config?.message?.trim();
     justify-content: center;
     gap: 0.75rem;
     padding: 0.55rem 1rem;
-    background: #ffd866;
-    color: #11111b;
-    font-family: "Noto Sans", sans-serif;
+    background: #ffd6e8;
+    color: #4a3b5f;
+    font-family: "Quicksand", sans-serif;
     font-size: clamp(0.75rem, 3.2vw, 1rem);
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.5;
     text-align: center;
+    border-bottom: 2px dashed rgba(191, 165, 255, 0.35);
   }
 
   .disclaimer p {
     margin: 0;
-  }
-
-  /* subtle flash — gently pulses between its normal yellow and a lighter tint */
-  .disclaimer {
-    animation: disclaimer-flash 1.8s ease-in-out infinite alternate;
-  }
-
-  @keyframes disclaimer-flash {
-    from {
-      background-color: #ffd866;
-    }
-    to {
-      background-color: #fff0b8;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
